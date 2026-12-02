@@ -327,8 +327,8 @@ button.work-shot::after {content:"+";position:absolute;bottom:8px;right:9px;disp
 .viewer-close {font-size:28px}.viewer-foot span {font-variant-numeric:tabular-nums}
 #about.home-section {background:linear-gradient(125deg,#ddd9e8,#f4f2f7 65%)}
 .process-art {width:min(76%,285px);height:auto;justify-self:start;filter:drop-shadow(0 12px 12px #38274528)}
-.home-process-step>span {background:var(--chapter-tint);color:var(--signal);padding:0 3px;z-index:1}
-.home-process-step::before {content:"";position:absolute;left:11px;width:1px;top:24px;bottom:-1px;background:#b9afc9}
+.home-process-step>span {top:24px;color:var(--signal);padding:0 3px;z-index:1}
+.home-process-step::before {content:"";position:absolute;left:11px;width:1px;top:50px;bottom:-1px;background:#b9afc9}
 .home-process-step:last-of-type::before {bottom:auto;height:8px}
 .faq-heading {display:flex;flex-direction:column;align-items:start;gap:22px}
 .faq-mark {font:650 clamp(96px,10vw,160px)/.8 Manrope,sans-serif;letter-spacing:-.08em;background:radial-gradient(circle,#9b83ca 1.65px,transparent 1.8px) 0 0/5px 5px;background-clip:text;color:transparent;user-select:none}
