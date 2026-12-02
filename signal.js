@@ -163,7 +163,15 @@ function render(animate) {
   if (moving) frame = requestAnimationFrame(draw);
   else draw();
 }
+let stageTimer;
+function scheduleStage() {
+  clearTimeout(stageTimer);
+  if (visible && !document.hidden && !motion.matches && !staticPreview) {
+    stageTimer = setTimeout(() => select((selected + 1) % stages.length), 10000);
+  }
+}
 function select(index){
+  scheduleStage();
   if (selected === index) return;
   selected=index;
   const [word,description,action]=stages[index];
@@ -187,8 +195,8 @@ function configureRoute(){
 configureRoute();
 desktop.addEventListener("change",configureRoute);
 next.addEventListener("click",()=>select((selected+1)%3));
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshWaves();}).observe(board);
-document.addEventListener("visibilitychange",refreshWaves);
-motion.addEventListener("change",()=>render(false));
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refreshWaves();scheduleStage();}).observe(board);
+document.addEventListener("visibilitychange", () => { refreshWaves(); scheduleStage(); });
+motion.addEventListener("change", () => { render(false); scheduleStage(); });
 new ResizeObserver(()=>render(false)).observe(board);
 document.fonts.ready.then(()=>render(false));
