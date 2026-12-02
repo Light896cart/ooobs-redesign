@@ -167,7 +167,7 @@ let stageTimer;
 function scheduleStage() {
   clearTimeout(stageTimer);
   if (visible && !document.hidden && !motion.matches && !staticPreview) {
-    stageTimer = setTimeout(() => select((selected + 1) % stages.length), 10000);
+    stageTimer = setTimeout(() => select((selected + 1) % stages.length), 7500);
   }
 }
 function select(index){
